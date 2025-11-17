@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Pizzeria - Accueil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <h1>Pizzeria - Accueil</h1>
+
+    <div class="menu-container">
+        <a href="{{ url_for('commander') }}" class="btn">Je veux commander</a>
+        <a href="{{ url_for('dashboard_livreur') }}" class="btn">Espace livreur</a>
+    </div>
+
+</body>
+</html>

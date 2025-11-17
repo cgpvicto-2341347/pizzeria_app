@@ -1,5 +1,7 @@
 -- Script de création de la base de données pour la pizzeria
 -- Bases de Données 2 - Gestion de Pizzeria
+-- J'utilise INDEX ici au cas où les commandes deviennent importantes, je vais pouvoir gérer
+-- plus efficacement les commandes en attentes.
 
 -- Création de la base de données
 DROP DATABASE IF EXISTS pizzeria;
@@ -10,19 +12,19 @@ USE pizzeria;
 CREATE TABLE croutes (
     id_croute INT PRIMARY KEY AUTO_INCREMENT,
     nom_croute VARCHAR(50) NOT NULL UNIQUE
-) ENGINE=InnoDB;
+) 
 
 -- Table des types de sauces
 CREATE TABLE sauces (
     id_sauce INT PRIMARY KEY AUTO_INCREMENT,
     nom_sauce VARCHAR(50) NOT NULL UNIQUE
-) ENGINE=InnoDB;
+) 
 
 -- Table des garnitures
 CREATE TABLE garnitures (
     id_garniture INT PRIMARY KEY AUTO_INCREMENT,
     nom_garniture VARCHAR(50) NOT NULL UNIQUE
-) ENGINE=InnoDB;
+) 
 
 -- Table des clients
 CREATE TABLE clients (
@@ -32,7 +34,7 @@ CREATE TABLE clients (
     adresse TEXT NOT NULL,
     date_inscription TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_telephone (telephone)
-) ENGINE=InnoDB;
+) 
 
 -- Table des commandes
 CREATE TABLE commandes (
@@ -44,7 +46,7 @@ CREATE TABLE commandes (
     INDEX idx_statut (statut),
     INDEX idx_date (date_commande),
     CONSTRAINT chk_statut CHECK (statut IN ('en_attente', 'en_preparation', 'en_livraison', 'livree', 'annulee'))
-) ENGINE=InnoDB;
+) 
 
 -- Table des pizzas (détails de chaque pizza dans une commande)
 CREATE TABLE pizzas (
@@ -56,7 +58,7 @@ CREATE TABLE pizzas (
     FOREIGN KEY (id_commande) REFERENCES commandes(id_commande) ON DELETE CASCADE,
     FOREIGN KEY (id_croute) REFERENCES croutes(id_croute),
     FOREIGN KEY (id_sauce) REFERENCES sauces(id_sauce)
-) ENGINE=InnoDB;
+) 
 
 -- Table de liaison entre pizzas et garnitures 
 CREATE TABLE pizza_garnitures (
@@ -65,7 +67,7 @@ CREATE TABLE pizza_garnitures (
     PRIMARY KEY (id_pizza, id_garniture),
     FOREIGN KEY (id_pizza) REFERENCES pizzas(id_pizza) ON DELETE CASCADE,
     FOREIGN KEY (id_garniture) REFERENCES garnitures(id_garniture)
-) ENGINE=InnoDB;
+) 
 
 -- Table des commandes en attente de livraison
 CREATE TABLE livraisons_en_attente (
@@ -74,7 +76,7 @@ CREATE TABLE livraisons_en_attente (
     date_ajout TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (id_commande) REFERENCES commandes(id_commande) ON DELETE CASCADE,
     INDEX idx_date_ajout (date_ajout)
-) ENGINE=InnoDB;
+) 
 
 -- Déclencheur pour ajouter automatiquement les nouvelles commandes à la liste de livraisons
 DELIMITER $$

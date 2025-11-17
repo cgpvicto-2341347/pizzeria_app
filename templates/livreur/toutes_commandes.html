@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Toutes les commandes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h1>Historique des commandes</h1>
+
+<ul>
+    {% for c in commandes %}
+        <li>
+            Commande #{{ c.id_commande }} — {{ c.nom }}  
+            ({{ c.statut }})
+        </li>
+    {% endfor %}
+</ul>
+
+<a href="/" class="btn">Retour</a>
+
+</body>
+</html>

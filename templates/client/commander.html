@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Pizzeria - Commander</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h1>Passer une commande</h1>
+
+<form action="" method="POST" class="form-container">
+
+    <h2>Informations du client</h2>
+
+    <label>Nom :</label>
+    <input type="text" name="nom" required>
+
+    <label>Numéro de téléphone :</label>
+    <input type="text" name="telephone" required>
+
+    <label>Adresse :</label>
+    <textarea name="adresse" required></textarea>
+
+    <h2>Choix de la pizza</h2>
+
+    <label>Type de croûte :</label>
+    <select name="croute_0">
+        {% for c in croutes %}
+            <option value="{{ c.id_croute }}">{{ c.nom_croute }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Sauce :</label>
+    <select name="sauce_0">
+        {% for s in sauces %}
+            <option value="{{ s.id_sauce }}">{{ s.nom_sauce }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Garnitures :</label>
+    <div class="checkbox-list">
+        {% for g in garnitures %}
+            <label><input type="checkbox" name="garnitures_0" value="{{ g.id_garniture }}"> {{ g.nom_garniture }}</label>
+        {% endfor %}
+    </div>
+
+    <button type="submit" class="btn">Confirmer la commande</button>
+</form>
+
+</body>
+</html>

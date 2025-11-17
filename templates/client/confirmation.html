@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmation de commande</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h1>Commande confirmée</h1>
+
+<p>Merci pour votre commande !</p>
+
+<h2>Détails :</h2>
+
+<p><strong>ID Commande : </strong> {{ commande.id_commande }}</p>
+<p><strong>Client : </strong> {{ commande.nom }} ({{ commande.telephone }})</p>
+<p><strong>Adresse : </strong> {{ commande.adresse }}</p>
+
+<h3>Vos pizzas :</h3>
+<ul>
+    {% for p in pizzas %}
+        <li>
+            Croûte : {{ p.nom_croute }} <br>
+            Sauce : {{ p.nom_sauce }} <br>
+            Garnitures : {{ p.garnitures }} <br>
+            Prix : {{ p.prix }}$
+        </li>
+    {% endfor %}
+</ul>
+
+<a href="/" class="btn">Retour à l'accueil</a>
+
+</body>
+</html>

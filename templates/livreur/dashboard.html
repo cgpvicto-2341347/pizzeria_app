@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Livraisons en attente</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h1>Livraisons en attente</h1>
+
+{% if livraisons %}
+    <ul>
+        {% for l in livraisons %}
+            <li>
+    <strong>Commande #{{ l.id_commande }}</strong><br>
+    Client : {{ l.nom }} ({{ l.telephone }})<br>
+    Adresse : {{ l.adresse }} <br>
+    <a href="{{ url_for('details_livraison', id_commande=l.id_commande) }}" class="btn-small">Voir</a>
+</li>
+
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Aucune livraison en attente.</p>
+{% endif %}
+
+<a href="/" class="btn">Retour</a>
+
+</body>
+</html>

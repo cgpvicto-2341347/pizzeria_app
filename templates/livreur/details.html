@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails de livraison</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h1>Détails de la commande #{{ commande.id_commande }}</h1>
+
+<p><strong>Client :</strong> {{ commande.nom }} ({{ commande.telephone }})</p>
+<p><strong>Adresse :</strong> {{ commande.adresse }}</p>
+<p><strong>Statut :</strong> {{ commande.statut }}</p>
+
+<h2>Pizzas :</h2>
+<ul>
+    {% for p in pizzas %}
+    <li>
+        Croûte : {{ p.nom_croute }} <br>
+        Sauce : {{ p.nom_sauce }} <br>
+        Garnitures : {{ p.garnitures }}
+    </li>
+    {% endfor %}
+</ul>
+
+<form action="{{ url_for('update_statut_livraison', id_commande=commande.id_commande) }}" method="POST">
+    <label>Nouveau statut :</label>
+    <select name="statut">
+        <option value="en_preparation">En préparation</option>
+        <option value="en_livraison">En livraison</option>
+        <option value="livree">Livrée</option>
+        <option value="annulee">Annulée</option>
+    </select>
+
+    <button type="submit" class="btn">Mettre à jour</button>
+</form>
+
+<a href="{{ url_for('dashboard_livreur') }}" class="btn">Retour</a>
+
+</body>
+</html>
